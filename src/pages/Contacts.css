@@ -1,0 +1,217 @@
+.contacts-page {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(100, 100, 210, 0.1)),
+    url('/images/landishi.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+.contacts-main {
+  padding: 5rem 1rem;
+}
+
+.contacts-container {
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+.contacts-title {
+  text-align: center;
+  font-family: 'Grenze Gotisch', cursive;
+  font-size: 2.2rem;
+  color: #1a3a4a;
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+  margin-top: -50px;
+}
+
+.contacts-subtitle {
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  color: #2c5f7c;
+  font-weight: 500;
+}
+
+.contacts-card {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  padding: 1.2rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(6px);
+  opacity: 0.6;
+  margin-top: 10rem;
+  transform: translateX(300px);
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 1rem;
+  border-radius: 15px;
+  background: rgba(232, 244, 248, 0.4);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.contact-item:hover {
+  background: rgba(232, 244, 248, 0.75);
+  transform: translateX(5px);
+}
+
+.contact-icon {
+  font-size: 1.6rem;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e8f4f8 0%, #ffffff 100%);
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.contact-details h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: #1a3a4a;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+.eng {
+  font-family: 'Caveat', cursive;
+  font-size: 0.95rem;
+  color: #2c5f7c;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.contact-text {
+  font-family: 'Caveat', cursive;
+  font-size: 1.2rem;
+  color: #333;
+  line-height: 1.4;
+  margin: 0;
+  font-weight: 700;
+}
+
+.eng-small {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  color: #666;
+  display: block;
+  margin-top: 0.3rem;
+  font-weight: 900;
+}
+
+.map-container {
+  margin-top: 3rem;
+  text-align: center;
+  transform: translate(-280px, -350px);
+}
+
+.map-title {
+  font-family: 'Grenze Gotisch', cursive;
+  font-size: 2rem;
+  color: #1a3a4a;
+  margin-bottom: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.map-subtitle {
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  color: #2c5f7c;
+  font-weight: 600;
+}
+
+.map-wrapper {
+  background: rgba(255, 255, 255, 0.11);
+  border-radius: 20px;
+  padding: 1rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  opacity: 0.8;
+}
+
+.map-wrapper iframe {
+  width: 100%;
+  height: 500px;
+  border: none;
+  border-radius: 12px;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .contacts-page {
+    background-attachment: scroll;
+  }
+
+  .contacts-main {
+    padding: 2rem 0.5rem;
+  }
+
+  .contacts-title {
+    font-size: 1.8rem;
+  }
+
+  .contacts-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .contacts-card {
+    padding: 1rem;
+    transform: translateX(0);
+    margin-top: 2rem;
+  }
+
+  .contact-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.6rem;
+    padding: 0.8rem;
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.4rem;
+  }
+
+  .contact-details h3 {
+    font-size: 0.9rem;
+  }
+
+  .contact-text {
+    font-size: 1.1rem;
+  }
+
+  .map-container {
+    transform: translateX(0);
+  }
+
+  .map-title {
+    font-size: 1.6rem;
+  }
+
+  .map-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .map-wrapper {
+    padding: 0.5rem;
+  }
+
+  .map-wrapper iframe {
+    height: 300px;
+    border-radius: 8px;
+  }
+}

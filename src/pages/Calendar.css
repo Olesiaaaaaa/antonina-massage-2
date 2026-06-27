@@ -1,0 +1,320 @@
+.calendar-page {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.21), rgba(0, 0, 0, 0.21)),
+    url('/images/Grecija3.png') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.calendar-content {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 60px 5%;
+}
+
+.calendar-container {
+  max-width: 280px;
+  width: 100%;
+  margin-right: 2%;
+}
+
+.calendar-subtitle {
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  color: #d4c5f0;
+  font-weight: 500;
+  display: block;
+  margin-top: 0.3rem;
+}
+
+/* === САМ КАЛЕНДАРЬ === */
+.calendar-widget {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+/* === ШАПКА С НАВИГАЦИЕЙ === */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(106, 75, 144, 0.15);
+}
+
+.nav-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: linear-gradient(135deg, #6a4b90 0%, #8a6bb0 100%);
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 300;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding-bottom: 4px;
+  box-shadow: 0 3px 10px rgba(106, 75, 144, 0.3);
+}
+
+.nav-btn:hover {
+  background: linear-gradient(135deg, #5a3b80 0%, #7a5ba0 100%);
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(106, 75, 144, 0.5);
+}
+
+.nav-btn:active {
+  transform: scale(0.95);
+}
+
+.month-year {
+  text-align: center;
+  flex: 1;
+}
+
+.month-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.month-name-en {
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  color: #6a4b90;
+  margin-bottom: 2px;
+}
+
+.year-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  color: #618eb7;
+  letter-spacing: 2px;
+  font-weight: 700; /* ← добавили жирность */
+}
+
+/* === ДНИ НЕДЕЛИ === */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.weekday {
+  text-align: center;
+  padding: 0.4rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.weekday-ru {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.81rem;
+  font-weight: 580;
+  color: #2c5f7c;
+}
+
+.weekday-en {
+  font-family: 'Kalam', cursive;
+  font-size: 0.7rem;
+  color: #8a6bb0;
+  font-weight: 300;
+}
+
+.weekday.weekend .weekday-ru {
+  color: #a04060;
+}
+
+.weekday.weekend .weekday-en {
+  color: #c06080;
+}
+
+/* === СЕТКА ДНЕЙ === */
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin-bottom: 1rem;
+}
+
+.calendar-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #2c3e50;
+  background: #f8f6fc;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.calendar-cell.empty {
+  background: transparent;
+  cursor: default;
+}
+
+.calendar-cell:not(.empty):not(.past):hover {
+  background: linear-gradient(135deg, #e8f4f8 0%, #f5f0ff 100%);
+  border-color: #8a6bb0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(138, 107, 176, 0.2);
+}
+
+.calendar-cell.past {
+  color: #ed8116;
+  background: #d0f6e3;
+  cursor: not-allowed;
+}
+
+.calendar-cell.today {
+  background: linear-gradient(135deg, #2c5f7c 0%, #4a7a8f 100%);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(44, 95, 124, 0.3);
+}
+
+.calendar-cell.selected {
+  background: linear-gradient(135deg, #6a4b90 0%, #8a6bb0 100%);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(106, 75, 144, 0.4);
+  transform: scale(1.05);
+}
+
+/* === ИНФОРМАЦИЯ О ВЫБРАННОМ ДНЕ === */
+.selected-info {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, #f5f0ff 0%, #e8f4f8 100%);
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid rgba(106, 75, 144, 0.2);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.selected-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: #2c3e50;
+  margin: 0 0 0.8rem 0;
+}
+
+.selected-text strong {
+  color: #6a4b90;
+  font-size: 1.1rem;
+}
+
+.selected-en {
+  display: block;
+  font-family: 'Kalam', cursive;
+  font-size: 0.9rem;
+  color: #8a6bb0;
+  font-weight: 300;
+  margin-top: 0.3rem;
+}
+
+.book-btn {
+  display: inline-block;
+  padding: 0.6rem 1.5rem;
+  background: linear-gradient(135deg, #6a4b90 0%, #8a6bb0 100%);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 25px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(106, 75, 144, 0.3);
+}
+
+.book-btn:hover {
+  background: linear-gradient(135deg, #5a3b80 0%, #7a5ba0 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(106, 75, 144, 0.5);
+}
+
+/* === АДАПТИВНОСТЬ === */
+@media (max-width: 768px) {
+  .calendar-content {
+    justify-content: center;
+    padding: 40px 1rem;
+  }
+
+  .calendar-container {
+    margin-right: 0;
+    max-width: 100%;
+  }
+
+  .calendar-title {
+    font-size: 1.8rem;
+  }
+
+  .calendar-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .calendar-widget {
+    padding: 1rem;
+  }
+
+  .month-name {
+    font-size: 1.3rem;
+  }
+
+  .calendar-cell {
+    font-size: 0.85rem;
+  }
+
+  .nav-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .weekday-ru {
+    font-size: 0.75rem;
+  }
+
+  .weekday-en {
+    font-size: 0.6rem;
+  }
+
+  .calendar-cell {
+    font-size: 0.8rem;
+  }
+}
